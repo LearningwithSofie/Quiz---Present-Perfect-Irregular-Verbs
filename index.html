@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Present Perfect — Irregular Verbs Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #e0f7ef 0%, #e8f4fd 50%, #f0ebff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(29,158,117,0.10), 0 2px 8px rgba(0,0,0,0.06);
+      padding: 2rem 2rem 2.5rem;
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .header { text-align: center; margin-bottom: 1.5rem; }
+    .emoji-top { font-size: 36px; display: block; margin-bottom: 0.4rem; }
+    .title { font-size: 22px; font-weight: 800; color: #1a1a2e; margin-bottom: 4px; }
+    .subtitle { font-size: 14px; color: #6b7280; font-weight: 400; }
+
+    .progress-wrap { margin-bottom: 1.5rem; }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .progress-text { font-size: 13px; color: #6b7280; font-weight: 600; }
+    .score-badge { background: #d1fae5; color: #065f46; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+    .bar-bg { background: #e5e7eb; border-radius: 99px; height: 10px; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #34d399, #1D9E75); transition: width 0.4s cubic-bezier(.4,0,.2,1); }
+
+    .question-card {
+      background: #f9fafb;
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      border: 1.5px solid #e5e7eb;
+    }
+
+    .verb-pill {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .sentence {
+      font-size: 19px;
+      color: #1a1a2e;
+      line-height: 1.65;
+      font-weight: 600;
+    }
+
+    .blank {
+      display: inline-block;
+      border-bottom: 2.5px solid #1D9E75;
+      min-width: 90px;
+      color: #1D9E75;
+      font-style: italic;
+      padding: 0 4px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1rem;
+      align-items: stretch;
+    }
+
+    .answer-input {
+      flex: 1;
+      border: 2px solid #d1d5db;
+      border-radius: 12px;
+      padding: 0 14px;
+      font-size: 16px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      color: #1a1a2e;
+      outline: none;
+      height: 48px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+    .answer-input:focus { border-color: #1D9E75; box-shadow: 0 0 0 3px rgba(29,158,117,0.15); }
+    .answer-input:disabled { background: #f3f4f6; color: #9ca3af; }
+
+    .btn-check {
+      background: #1D9E75;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0 22px;
+      font-size: 15px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      height: 48px;
+      transition: background 0.15s, transform 0.1s;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+    .btn-check:hover { background: #158a64; }
+    .btn-check:active { transform: scale(0.96); }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      display: none;
+      margin-bottom: 1rem;
+    }
+    .feedback.correct { background: #d1fae5; color: #065f46; border: 1.5px solid #6ee7b7; display: block; }
+    .feedback.wrong { background: #fee2e2; color: #991b1b; border: 1.5px solid #fca5a5; display: block; }
+
+    .hint-box {
+      font-size: 13px;
+      color: #6b7280;
+      background: #f3f4f6;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 1rem;
+      display: none;
+      font-weight: 600;
+    }
+
+    .btn-next {
+      width: 100%;
+      background: #fff;
+      border: 2px solid #1D9E75;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      color: #1D9E75;
+      cursor: pointer;
+      display: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-next:hover { background: #1D9E75; color: #fff; }
+
+    /* Result screen */
+    .result-wrap { text-align: center; padding: 1rem 0 0.5rem; }
+    .result-icon { font-size: 60px; margin-bottom: 1rem; display: block; }
+    .result-title { font-size: 22px; font-weight: 800; color: #1a1a2e; margin-bottom: 8px; }
+    .result-sub { font-size: 15px; color: #6b7280; margin-bottom: 1.5rem; font-weight: 600; }
+    .result-score { font-size: 48px; font-weight: 800; color: #1D9E75; display: block; margin-bottom: 4px; }
+    .result-total { font-size: 14px; color: #9ca3af; font-weight: 600; }
+    .btn-restart {
+      background: #1D9E75;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 36px;
+      font-size: 16px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-restart:hover { background: #158a64; }
+    .btn-restart:active { transform: scale(0.97); }
+
+    .enter-hint { text-align: center; font-size: 12px; color: #9ca3af; margin-top: 0.75rem; font-weight: 600; }
+
+    @media (max-width: 480px) {
+      .container { padding: 1.5rem 1.25rem 2rem; }
+      .sentence { font-size: 17px; }
+      .btn-check { padding: 0 14px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <span class="emoji-top">✏️</span>
+    <div class="title">Present Perfect</div>
+    <div class="subtitle">Fill in the correct past participle</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span class="progress-text" id="progress-text">Question 1 of 10</span>
+      <span class="score-badge" id="score-badge" style="display:none"></span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="bar-fill" style="width:0%"></div></div>
+  </div>
+
+  <div id="main-area">
+    <div class="question-card">
+      <span class="verb-pill" id="verb-pill"></span>
+      <div class="sentence" id="sentence-el"></div>
+    </div>
+
+    <div class="input-row">
+      <input class="answer-input" id="answer-input" type="text"
+        placeholder="Type the past participle…"
+        autocomplete="off" autocorrect="off" spellcheck="false" />
+      <button class="btn-check" onclick="checkAnswer()">Check ✓</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+    <div class="hint-box" id="hint-box"></div>
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()"></button>
+    <div class="enter-hint">Press <strong>Enter</strong> to check or continue</div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    { verb: 'go',    sentence: 'She has _______ (go) to the supermarket already.',      answer: 'gone',    hint: '🔤 go → went → gone' },
+    { verb: 'see',   sentence: 'I have _______ (see) that movie three times!',          answer: 'seen',    hint: '🔤 see → saw → seen' },
+    { verb: 'eat',   sentence: 'We have _______ (eat) all the cake. Sorry!',            answer: 'eaten',   hint: '🔤 eat → ate → eaten' },
+    { verb: 'write', sentence: 'She has _______ (write) five emails this morning.',     answer: 'written', hint: '🔤 write → wrote → written' },
+    { verb: 'take',  sentence: 'He has _______ (take) my umbrella by mistake.',         answer: 'taken',   hint: '🔤 take → took → taken' },
+    { verb: 'do',    sentence: 'They have already _______ (do) the homework.',          answer: 'done',    hint: '🔤 do → did → done' },
+    { verb: 'speak', sentence: 'Have you ever _______ (speak) to a native speaker?',   answer: 'spoken',  hint: '🔤 speak → spoke → spoken' },
+    { verb: 'drink', sentence: 'I have _______ (drink) too much coffee today.',         answer: 'drunk',   hint: '🔤 drink → drank → drunk' },
+    { verb: 'read',  sentence: 'She has _______ (read) every book in the library.',    answer: 'read',    hint: '🔤 read → read → read  (same spelling, pronounced /rɛd/)' },
+    { verb: 'give',  sentence: 'My teacher has _______ (give) us a lot of homework.', answer: 'given',   hint: '🔤 give → gave → given' },
+  ];
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  let deck = shuffle(questions);
+  let current = 0, score = 0, answered = false;
+
+  function loadQuestion() {
+    answered = false;
+    const q = deck[current];
+    document.getElementById('verb-pill').textContent = 'verb: ' + q.verb;
+    document.getElementById('sentence-el').innerHTML =
+      q.sentence.replace('_______', '<span class="blank">_______</span>');
+    const inp = document.getElementById('answer-input');
+    inp.value = '';
+    inp.disabled = false;
+    inp.placeholder = 'Type the past participle…';
+    document.getElementById('feedback').className = 'feedback';
+    document.getElementById('feedback').textContent = '';
+    document.getElementById('hint-box').style.display = 'none';
+    document.getElementById('hint-box').textContent = '';
+    const btn = document.getElementById('btn-next');
+    btn.style.display = 'none';
+    updateProgress();
+    setTimeout(() => inp.focus(), 50);
+  }
+
+  function updateProgress() {
+    const total = deck.length;
+    document.getElementById('progress-text').textContent = 'Question ' + (current + 1) + ' of ' + total;
+    document.getElementById('bar-fill').style.width = ((current / total) * 100) + '%';
+    if (score > 0) {
+      const badge = document.getElementById('score-badge');
+      badge.style.display = 'inline-block';
+      badge.textContent = score + ' correct';
+    }
+  }
+
+  function checkAnswer() {
+    if (answered) return;
+    const q = deck[current];
+    const inp = document.getElementById('answer-input');
+    const val = inp.value.trim().toLowerCase();
+    if (!val) { inp.focus(); return; }
+    answered = true;
+    inp.disabled = true;
+    const fb = document.getElementById('feedback');
+    const hintBox = document.getElementById('hint-box');
+    const btn = document.getElementById('btn-next');
+
+    if (val === q.answer) {
+      score++;
+      fb.className = 'feedback correct';
+      fb.textContent = '🥳 Excellent! "' + q.answer + '" is correct!';
+    } else {
+      fb.className = 'feedback wrong';
+      fb.textContent = '✗ Not quite! The correct form is "' + q.answer + '".';
+      hintBox.style.display = 'block';
+      hintBox.textContent = q.hint;
+    }
+
+    btn.style.display = 'block';
+    btn.textContent = current + 1 < deck.length ? 'Next sentence →' : 'See my results →';
+
+    const badge = document.getElementById('score-badge');
+    badge.style.display = 'inline-block';
+    badge.textContent = score + ' correct';
+  }
+
+  function nextQuestion() {
+    current++;
+    if (current >= deck.length) showResult();
+    else loadQuestion();
+  }
+
+  function showResult() {
+    const pct = Math.round((score / deck.length) * 100);
+    let icon, title, sub;
+    if (pct === 100) { icon = '🏆'; title = 'Perfect score!'; sub = 'You\'ve mastered these irregular verbs!'; }
+    else if (pct >= 80) { icon = '🌟'; title = 'Amazing work!'; sub = 'Keep it up — almost perfect!'; }
+    else if (pct >= 60) { icon = '😊'; title = 'Good job!'; sub = 'Review the tricky ones and try again!'; }
+    else { icon = '📚'; title = 'Keep practicing!'; sub = 'You\'re getting there — try once more!'; }
+
+    document.getElementById('bar-fill').style.width = '100%';
+    document.getElementById('progress-text').textContent = 'Finished!';
+
+    document.getElementById('main-area').innerHTML = `
+      <div class="result-wrap">
+        <span class="result-icon">${icon}</span>
+        <div class="result-title">${title}</div>
+        <div class="result-sub">${sub}</div>
+        <span class="result-score">${score}/${deck.length}</span>
+        <div class="result-total">${pct}% correct</div>
+        <button class="btn-restart" onclick="restartQuiz()">Try again 🔄</button>
+      </div>
+    `;
+  }
+
+  function restartQuiz() {
+    deck = shuffle(questions);
+    current = 0; score = 0;
+    document.getElementById('score-badge').style.display = 'none';
+    document.getElementById('main-area').innerHTML = `
+      <div class="question-card">
+        <span class="verb-pill" id="verb-pill"></span>
+        <div class="sentence" id="sentence-el"></div>
+      </div>
+      <div class="input-row">
+        <input class="answer-input" id="answer-input" type="text"
+          placeholder="Type the past participle…"
+          autocomplete="off" autocorrect="off" spellcheck="false" />
+        <button class="btn-check" onclick="checkAnswer()">Check ✓</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <div class="hint-box" id="hint-box"></div>
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()"></button>
+      <div class="enter-hint">Press <strong>Enter</strong> to check or continue</div>
+    `;
+    loadQuestion();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      if (!answered) checkAnswer();
+      else {
+        const btn = document.getElementById('btn-next');
+        if (btn && btn.style.display !== 'none') nextQuestion();
+      }
+    }
+  });
+
+  loadQuestion();
+</script>
+</body>
+</html>
